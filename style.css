@@ -1,0 +1,1046 @@
+/* ========================================
+   1. RESET & BASIC SETTINGS
+======================================== */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --primary: #2563eb;
+    --primary-dark: #1d4ed8;
+    --bg: #f5f7fb;
+    --card: #ffffff;
+    --text: #172033;
+    --muted: #667085;
+    --border: #e5e7eb;
+    --danger: #dc2626;
+    --success: #16a34a;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+}
+
+button,
+input,
+select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+
+/* ========================================
+   2. LOGIN PAGE
+======================================== */
+
+.login-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+
+    background: linear-gradient(
+        135deg,
+        #eef4ff,
+        #f8fafc
+    );
+}
+
+.login-card {
+    width: 100%;
+    max-width: 420px;
+
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+
+    padding: 32px;
+
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
+}
+
+.logo {
+    font-size: 45px;
+    text-align: center;
+}
+
+.login-card h1 {
+    text-align: center;
+    margin: 8px 0 5px;
+    font-size: 25px;
+}
+
+.login-card .muted {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+
+/* ========================================
+   3. FORM ELEMENTS
+======================================== */
+
+label {
+    display: block;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    margin-bottom: 7px;
+}
+
+input,
+select {
+    width: 100%;
+
+    padding: 11px 12px;
+
+    border: 1px solid #d5d9e0;
+    border-radius: 9px;
+
+    outline: none;
+
+    background: #fff;
+    color: var(--text);
+
+    margin-bottom: 16px;
+}
+
+input:focus,
+select:focus {
+    border-color: var(--primary);
+
+    box-shadow:
+        0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+
+/* ========================================
+   4. PASSWORD FIELD
+======================================== */
+
+.password-wrap {
+    position: relative;
+}
+
+.password-wrap input {
+    padding-right: 65px;
+}
+
+.eye-btn {
+    position: absolute;
+
+    right: 8px;
+    top: 4px;
+
+    border: 0;
+    background: transparent;
+
+    color: var(--primary);
+
+    padding: 7px;
+}
+
+
+/* ========================================
+   5. BUTTONS
+======================================== */
+
+.btn {
+    border: 0;
+    border-radius: 9px;
+
+    padding: 10px 15px;
+
+    font-weight: 600;
+}
+
+.primary {
+    background: var(--primary);
+    color: #fff;
+}
+
+.primary:hover {
+    background: var(--primary-dark);
+}
+
+.secondary {
+    background: #eef2f7;
+    color: #344054;
+}
+
+.full {
+    width: 100%;
+}
+
+
+/* ========================================
+   6. TEXT / MESSAGES
+======================================== */
+
+.muted {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.error {
+    color: var(--danger);
+
+    min-height: 20px;
+
+    font-size: 13px;
+
+    margin-bottom: 5px;
+}
+
+
+/* ========================================
+   7. DEMO LOGIN
+======================================== */
+
+.demo-login {
+    margin-top: 20px;
+
+    padding: 12px;
+
+    border-radius: 9px;
+
+    background: #f5f8ff;
+
+    text-align: center;
+
+    font-size: 13px;
+
+    color: #667085;
+}
+
+.demo-login span {
+    color: #1d4ed8;
+    font-weight: 700;
+}
+
+
+/* ========================================
+   8. MAIN APPLICATION
+======================================== */
+
+.app {
+    min-height: 100vh;
+    display: flex;
+}
+
+
+/* ========================================
+   9. SIDEBAR
+======================================== */
+
+.sidebar {
+    width: 240px;
+
+    background: #111827;
+    color: #fff;
+
+    padding: 20px;
+
+    display: flex;
+    flex-direction: column;
+
+    position: fixed;
+
+    left: 0;
+    top: 0;
+    bottom: 0;
+}
+
+.brand {
+    font-size: 20px;
+    font-weight: 700;
+
+    padding: 10px 8px 28px;
+}
+
+.sidebar nav {
+    display: flex;
+    flex-direction: column;
+
+    gap: 7px;
+}
+
+.nav-btn,
+.logout {
+    width: 100%;
+
+    border: 0;
+    background: transparent;
+
+    color: #d1d5db;
+
+    text-align: left;
+
+    padding: 12px;
+
+    border-radius: 9px;
+
+    font-weight: 600;
+}
+
+.nav-btn:hover,
+.nav-btn.active {
+    background: #263247;
+    color: #fff;
+}
+
+.logout {
+    margin-top: auto;
+
+    background: #1f2937;
+    color: #fff;
+}
+
+
+/* ========================================
+   10. MAIN CONTENT
+======================================== */
+
+.main {
+    margin-left: 240px;
+
+    width: calc(100% - 240px);
+
+    padding: 25px;
+}
+
+
+/* ========================================
+   11. TOP BAR
+======================================== */
+
+.topbar {
+    display: flex;
+
+    justify-content: space-between;
+    align-items: center;
+
+    margin-bottom: 24px;
+}
+
+.topbar h1 {
+    font-size: 28px;
+    margin-bottom: 5px;
+}
+
+
+/* ========================================
+   12. SECTIONS
+======================================== */
+
+.section {
+    display: none;
+}
+
+.section.active {
+    display: block;
+}
+
+
+/* ========================================
+   13. DASHBOARD CARDS
+======================================== */
+
+.cards {
+    display: grid;
+
+    grid-template-columns: repeat(4, 1fr);
+
+    gap: 15px;
+
+    margin-bottom: 22px;
+}
+
+.stat-card {
+    background: var(--card);
+
+    border: 1px solid var(--border);
+
+    border-radius: 14px;
+
+    padding: 18px;
+
+    display: flex;
+
+    gap: 13px;
+
+    align-items: center;
+
+    box-shadow:
+        0 3px 12px rgba(16, 24, 40, 0.03);
+}
+
+.stat-card > span {
+    font-size: 25px;
+}
+
+.stat-card small {
+    display: block;
+
+    color: var(--muted);
+
+    font-size: 12px;
+
+    margin-bottom: 5px;
+}
+
+.stat-card strong {
+    font-size: 22px;
+}
+
+
+/* ========================================
+   14. PANEL
+======================================== */
+
+.panel {
+    background: #fff;
+
+    border: 1px solid var(--border);
+
+    border-radius: 14px;
+
+    padding: 20px;
+
+    box-shadow:
+        0 3px 12px rgba(16, 24, 40, 0.03);
+}
+
+.panel-head {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    margin-bottom: 18px;
+}
+
+.panel-head h2 {
+    font-size: 19px;
+}
+
+
+/* ========================================
+   15. SEARCH / FILTER TOOLBAR
+======================================== */
+
+.toolbar {
+    display: grid;
+
+    grid-template-columns:
+        1fr 180px 180px;
+
+    gap: 10px;
+}
+
+.toolbar input,
+.toolbar select {
+    margin-bottom: 15px;
+}
+
+
+/* ========================================
+   16. TABLE
+======================================== */
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+
+    border-collapse: collapse;
+
+    min-width: 780px;
+}
+
+th,
+td {
+    padding: 12px 10px;
+
+    border-bottom: 1px solid #edf0f4;
+
+    text-align: left;
+
+    font-size: 13px;
+}
+
+th {
+    background: #f8fafc;
+
+    color: #475467;
+
+    font-size: 12px;
+}
+
+tr:hover td {
+    background: #fafcff;
+}
+
+
+/* ========================================
+   17. PASS / FAIL / GRADE
+======================================== */
+
+.badge {
+    display: inline-block;
+
+    padding: 4px 8px;
+
+    border-radius: 20px;
+
+    font-size: 11px;
+
+    font-weight: 700;
+}
+
+.pass {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.fail {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.grade {
+    font-weight: 700;
+}
+
+
+/* ========================================
+   18. TABLE ACTION BUTTONS
+======================================== */
+
+.actions {
+    display: flex;
+    gap: 6px;
+}
+
+.action-btn {
+    border: 0;
+
+    border-radius: 7px;
+
+    padding: 6px 8px;
+
+    font-size: 12px;
+}
+
+.edit {
+    background: #e0ecff;
+    color: #1d4ed8;
+}
+
+.delete {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+.print {
+    background: #ecfdf3;
+    color: #047857;
+}
+
+
+/* ========================================
+   19. EMPTY MESSAGE
+======================================== */
+
+.empty {
+    text-align: center;
+
+    color: var(--muted);
+
+    padding: 25px;
+
+    display: none;
+}
+
+
+/* ========================================
+   20. STUDENT FORM
+======================================== */
+
+.form-panel {
+    max-width: 1000px;
+}
+
+.form-grid {
+    display: grid;
+
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 0 18px;
+}
+
+.form-grid input,
+.form-grid select {
+    margin-bottom: 16px;
+}
+
+.form-message {
+    min-height: 22px;
+
+    font-size: 13px;
+
+    font-weight: 600;
+}
+
+.form-message.success {
+    color: var(--success);
+}
+
+.form-message.error {
+    color: var(--danger);
+}
+
+.form-actions {
+    display: flex;
+
+    justify-content: flex-end;
+
+    gap: 10px;
+
+    margin-top: 8px;
+}
+
+
+/* ========================================
+   21. HELP TEXT
+======================================== */
+
+.help-text {
+    display: block;
+
+    color: #667085;
+
+    font-size: 11px;
+
+    margin-top: -10px;
+
+    margin-bottom: 10px;
+}
+
+
+/* ========================================
+   22. STUDENT PHOTO
+======================================== */
+
+.photo-preview {
+    display: none;
+
+    width: 70px;
+    height: 70px;
+
+    border-radius: 50%;
+
+    object-fit: cover;
+
+    border: 3px solid #e5e7eb;
+
+    margin: 4px 0 15px;
+}
+
+
+/* ========================================
+   23. ID CARD BUTTONS
+======================================== */
+
+.id-card-actions {
+    display: flex;
+
+    gap: 8px;
+}
+
+
+/* ========================================
+   24. ID CARD AREA
+======================================== */
+
+.id-card-area {
+    display: flex;
+
+    justify-content: center;
+
+    padding: 20px 0;
+}
+
+
+/* ========================================
+   25. STUDENT ID CARD
+======================================== */
+
+.student-id-card {
+    width: 420px;
+
+    min-height: 265px;
+
+    border-radius: 18px;
+
+    overflow: hidden;
+
+    background: #fff;
+
+    border: 1px solid #dfe4ea;
+
+    box-shadow:
+        0 12px 30px rgba(0, 0, 0, 0.12);
+}
+
+
+/* ========================================
+   26. ID CARD HEADER
+======================================== */
+
+.id-header {
+    background: #1d4ed8;
+
+    color: #fff;
+
+    padding: 17px 20px;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+}
+
+.id-logo {
+    width: 45px;
+    height: 45px;
+
+    border-radius: 50%;
+
+    background: #fff;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    font-size: 25px;
+}
+
+.id-header h2 {
+    font-size: 18px;
+
+    margin-bottom: 3px;
+}
+
+.id-header p {
+    font-size: 11px;
+
+    opacity: 0.9;
+}
+
+
+/* ========================================
+   27. ID CARD BODY
+======================================== */
+
+.id-body {
+    display: flex;
+
+    gap: 18px;
+
+    padding: 20px;
+}
+
+.id-photo-wrap {
+    flex: 0 0 105px;
+
+    display: flex;
+
+    justify-content: center;
+}
+
+.id-photo {
+    width: 105px;
+    height: 105px;
+
+    border-radius: 50%;
+
+    object-fit: cover;
+
+    border: 4px solid #e8eefc;
+
+    background: #eef2f7;
+}
+
+
+/* ========================================
+   28. ID CARD INFORMATION
+======================================== */
+
+.id-info {
+    min-width: 0;
+}
+
+.id-info h3 {
+    font-size: 19px;
+
+    margin-bottom: 8px;
+}
+
+.id-info p {
+    font-size: 11px;
+
+    margin: 5px 0;
+
+    color: #475467;
+
+    word-break: break-word;
+}
+
+
+/* ========================================
+   29. ID CARD FOOTER
+======================================== */
+
+.id-footer {
+    border-top: 1px solid #e5e7eb;
+
+    padding: 12px 18px;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    font-size: 11px;
+
+    color: #667085;
+}
+
+.id-footer strong {
+    color: #1d4ed8;
+}
+
+.id-btn {
+    background: #f3e8ff;
+    color: #7e22ce;
+}
+
+
+/* ========================================
+   30. RESPONSIVE - TABLET
+======================================== */
+
+@media (max-width: 1000px) {
+
+    .cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+
+/* ========================================
+   31. RESPONSIVE - MOBILE
+======================================== */
+
+@media (max-width: 760px) {
+
+    .sidebar {
+        position: static;
+
+        width: 100%;
+
+        height: auto;
+    }
+
+    .app {
+        display: block;
+    }
+
+    .sidebar nav {
+        flex-direction: row;
+
+        overflow: auto;
+    }
+
+    .nav-btn {
+        white-space: nowrap;
+    }
+
+    .logout {
+        margin-top: 10px;
+    }
+
+    .main {
+        margin-left: 0;
+
+        width: 100%;
+
+        padding: 16px;
+    }
+
+    .topbar {
+        align-items: flex-start;
+
+        gap: 10px;
+    }
+
+    .topbar h1 {
+        font-size: 22px;
+    }
+
+    .cards {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .toolbar {
+        grid-template-columns: 1fr;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+
+/* ========================================
+   32. SMALL MOBILE
+======================================== */
+
+@media (max-width: 480px) {
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    .login-card {
+        padding: 24px;
+    }
+
+    .topbar {
+        flex-direction: column;
+    }
+
+    .topbar .btn {
+        width: 100%;
+    }
+
+}
+
+
+/* ========================================
+   33. ID CARD MOBILE
+======================================== */
+
+@media (max-width: 500px) {
+
+    .student-id-card {
+        width: 100%;
+    }
+
+    .id-body {
+        gap: 12px;
+
+        padding: 15px;
+    }
+
+    .id-photo {
+        width: 85px;
+        height: 85px;
+    }
+
+    .id-photo-wrap {
+        flex-basis: 85px;
+    }
+
+    .id-card-actions {
+        flex-direction: column;
+    }
+
+}
+
+
+/* ========================================
+   34. PRINT - NORMAL PAGE
+======================================== */
+
+@media print {
+
+    .sidebar,
+    .topbar,
+    .toolbar,
+    .actions,
+    .btn {
+        display: none !important;
+    }
+
+    .main {
+        margin: 0;
+
+        width: 100%;
+
+        padding: 0;
+    }
+
+    .section {
+        display: block !important;
+    }
+
+    .panel {
+        border: 0;
+
+        box-shadow: none;
+    }
+
+}
+
+
+/* ========================================
+   35. PRINT - STUDENT ID CARD ONLY
+======================================== */
+
+@media print {
+
+    body * {
+        visibility: hidden !important;
+    }
+
+    #idCardArea,
+    #idCardArea * {
+        visibility: visible !important;
+    }
+
+    #idCardArea {
+        position: absolute;
+
+        left: 0;
+        top: 0;
+
+        width: 100%;
+
+        padding: 20px;
+    }
+
+    .student-id-card {
+        box-shadow: none;
+
+        margin: auto;
+    }
+
+}
